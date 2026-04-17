@@ -603,6 +603,14 @@ QIS_TEST("scan")
     REQUIRE(qis::scan(m.data(), m.size(), s) == 8);
   }
 
+  SUBCASE("equal<2> (32-byte boundary)")
+  {
+    std::array<char, 128> m{};
+    const qis::signature s("31 32");
+    std::memcpy(m.data() + 31, s.data(), s.size());
+    REQUIRE(qis::scan(m.data(), m.size(), s) == 31);
+  }
+
   SUBCASE("equal<3>")
   {
     std::array<char, 1024> m{};
@@ -748,6 +756,16 @@ QIS_TEST("scan")
     std::memcpy(m.data() + 8, s.data(), s.size());
     m[9] = '\x92';
     REQUIRE(qis::scan(m.data(), m.size(), s) == 8);
+  }
+
+  SUBCASE("mask: equal<2> (32-byte boundary)")
+  {
+    std::array<char, 128> m{};
+    const qis::signature s("?1 ?2");
+    std::memcpy(m.data() + 31, s.data(), s.size());
+    m[31] = '\x91';
+    m[32] = '\xA2';
+    REQUIRE(qis::scan(m.data(), m.size(), s) == 31);
   }
 
   SUBCASE("mask: equal<3>")

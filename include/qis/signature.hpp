@@ -567,7 +567,7 @@ struct searcher<M0, M1, 2> {
     // Iterate over scan (s) 32 bytes at a time.
     for (auto i = s; i < e; i += 32) {
       // Load the next 32 scan (s) bytes into 's1'.
-      const auto s1 = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(i));
+      const auto s1 = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(i + 32));
 
       // Compare each byte in 's0' with the first data (p) byte.
       const auto e0 = compare_p0(s0);
